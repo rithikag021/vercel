@@ -1,0 +1,11 @@
+[build]
+  command = "npm --prefix client run build"
+  publish = "client/dist"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://your-server.example.com/api/:splat"
+  status = 200
+  force = true
+
+# Replace `your-server.example.com` with the URL of your deployed API (Render/Vercel/Heroku).

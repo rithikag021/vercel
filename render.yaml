@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: capstone-server
+    env: node
+    plan: free
+    repo: <YOUR_REPO_GIT_URL>
+    path: server
+    buildCommand: npm install
+    startCommand: node index.js
+
+  - type: static
+    name: capstone-client
+    repo: <YOUR_REPO_GIT_URL>
+    path: client
+    plan: free
+    buildCommand: npm --prefix client install && npm --prefix client run build
+    staticPublishPath: client/dist
+
+# Replace <YOUR_REPO_GIT_URL> with your repository URL before using render.yaml.
